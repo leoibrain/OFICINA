@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oficina San Marino — Seu carro no ponto certo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --asfalto: #17181A;
+      --grafite: #212226;
+      --grafite-2: #2b2c31;
+      --rosso: #C8102E;
+      --rosso-dark: #920e22;
+      --ambar: #F5A623;
+      --pergaminho: #EDEAE2;
+      --pergaminho-dim: #b9b6ad;
+      --aco: #6F7378;
+      --line: rgba(237, 234, 226, 0.09);
+      --radius: 2px;
+      --ease: cubic-bezier(.22, .9, .3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--asfalto);
+      color: var(--pergaminho);
+      font-family: 'Barlow', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Teko', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ambar);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--ambar);
+      display: inline-block;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .checker {
+      height: 14px;
+      width: 100%;
+      background-image:
+        linear-gradient(45deg, var(--grafite-2) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--grafite-2) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--grafite-2) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--grafite-2) 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+      background-color: var(--pergaminho-dim);
+      opacity: 0.85;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 22px 0;
+      transition: padding .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      padding: 12px 0;
+      background: rgba(23, 24, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: 'Teko', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .logo .dot {
+      color: var(--rosso);
+    }
+
+    .logo small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--aco);
+      text-transform: uppercase;
+    }
+
+    nav.primary {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    nav.primary a {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pergaminho-dim);
+      position: relative;
+      padding: 4px 0;
+      transition: color .2s;
+    }
+
+    nav.primary a:hover {
+      color: var(--pergaminho);
+    }
+
+    nav.primary a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--rosso);
+      transition: width .25s var(--ease);
+    }
+
+    nav.primary a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .2s var(--ease), background .2s, border-color .2s, color .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--rosso);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--rosso-dark);
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--pergaminho);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--pergaminho-dim);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .burger span {
+      width: 24px;
+      height: 2px;
+      background: var(--pergaminho);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      padding: 168px 0 110px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 82% 15%, rgba(200, 16, 46, 0.16), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(245, 166, 35, 0.08), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(56px, 8vw, 96px);
+      margin: 14px 0 22px;
+    }
+
+    .hero h1 .accent {
+      color: var(--rosso);
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--pergaminho-dim);
+      max-width: 46ch;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 34px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta div {
+      border-left: 2px solid var(--rosso);
+      padding-left: 12px;
+    }
+
+    .hero-meta .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      color: var(--ambar);
+    }
+
+    .hero-meta .lbl {
+      font-size: 12px;
+      color: var(--aco);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Tachometer signature */
+    .tacho-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tacho-caption {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--aco);
+      white-space: nowrap;
+    }
+
+    #needle {
+      transform-origin: 200px 210px;
+      transform: rotate(-120deg);
+      transition: transform 2.1s cubic-bezier(.2, .9, .15, 1);
+    }
+
+    .rpm-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 34px;
+      fill: var(--pergaminho);
+    }
+
+    /* ---------- STATS STRIP ---------- */
+    .stats {
+      background: var(--grafite);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stats .wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 36px 28px;
+    }
+
+    .stat {
+      text-align: center;
+      border-left: 1px solid var(--line);
+      padding: 0 12px;
+    }
+
+    .stat:first-child {
+      border-left: none;
+    }
+
+    .stat .figure {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 38px;
+      color: var(--ambar);
+    }
+
+    .stat .cap {
+      font-size: 12.5px;
+      color: var(--pergaminho-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* ---------- SECTION SHARED ---------- */
+    section {
+      padding: 110px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 60px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(38px, 5vw, 54px);
+      margin-top: 12px;
+    }
+
+    .section-head p {
+      color: var(--pergaminho-dim);
+      margin-top: 14px;
+      font-size: 16.5px;
+    }
+
+    /* ---------- SERVICES / MARCHAS ---------- */
+    .gearline {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .gearline span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--aco);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .service {
+      background: var(--grafite);
+      padding: 30px 22px 26px;
+      border-right: 1px solid var(--line);
+      position: relative;
+      transition: background .3s, transform .3s var(--ease);
+    }
+
+    .service:last-child {
+      border-right: none;
+    }
+
+    .service:hover {
+      background: var(--grafite-2);
+      transform: translateY(-6px);
+    }
+
+    .service .gear {
+      font-family: 'Teko', sans-serif;
+      font-size: 44px;
+      color: var(--rosso);
+      line-height: 1;
+    }
+
+    .service h3 {
+      font-size: 24px;
+      margin: 14px 0 10px;
+      text-transform: none;
+    }
+
+    .service p {
+      font-size: 14px;
+      color: var(--pergaminho-dim);
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about {
+      background: var(--grafite);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      background:
+        repeating-linear-gradient(115deg, rgba(200, 16, 46, 0.06) 0 2px, transparent 2px 34px),
+        var(--asfalto);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about p {
+      color: var(--pergaminho-dim);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .about p strong {
+      color: var(--pergaminho);
+      font-weight: 600;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 22px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--pergaminho-dim);
+    }
+
+    .badge .swatch {
+      width: 8px;
+      height: 8px;
+      background: var(--ambar);
+    }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testi-shell {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .testi-track {
+      overflow: hidden;
+    }
+
+    .testi-slides {
+      display: flex;
+      transition: transform .5s var(--ease);
+    }
+
+    .testi-slide {
+      min-width: 100%;
+      padding: 6px;
+    }
+
+    .testi-card {
+      background: var(--grafite);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 44px 46px;
+      text-align: center;
+    }
+
+    .testi-card .quote-mark {
+      font-family: 'Teko', sans-serif;
+      font-size: 56px;
+      color: var(--rosso);
+      line-height: 1;
+    }
+
+    .testi-card p.quote {
+      font-size: 19px;
+      color: var(--pergaminho);
+      margin: 14px 0 24px;
+    }
+
+    .testi-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--ambar);
+      letter-spacing: 0.04em;
+    }
+
+    .testi-car {
+      font-size: 12.5px;
+      color: var(--aco);
+      margin-top: 2px;
+    }
+
+    .testi-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .testi-controls button {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--aco);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: background .2s, border-color .2s;
+    }
+
+    .testi-controls button.active {
+      background: var(--rosso);
+      border-color: var(--rosso);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      background: var(--grafite);
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 60px;
+    }
+
+    .pitboard {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--asfalto);
+      padding: 32px;
+    }
+
+    .pitboard h3 {
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-row .day {
+      color: var(--pergaminho-dim);
+    }
+
+    .hours-row .time {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--pergaminho);
+    }
+
+    .contact-info {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .contact-info a {
+      color: var(--ambar);
+    }
+
+    form {
+      background: var(--asfalto);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 34px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--aco);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--grafite);
+      border: 1px solid var(--line);
+      color: var(--pergaminho);
+      padding: 12px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14.5px;
+      border-radius: var(--radius);
+      transition: border-color .2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--rosso);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    form .btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .form-note {
+      font-size: 12.5px;
+      color: var(--aco);
+      margin-top: 14px;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .form-note.ok {
+      color: var(--ambar);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 44px 0 30px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer .foot-nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    footer .foot-nav a {
+      font-size: 13px;
+      color: var(--pergaminho-dim);
+    }
+
+    footer .foot-nav a:hover {
+      color: var(--pergaminho);
+    }
+
+    footer small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--aco);
+    }
+
+    /* ---------- WHATSAPP FLOAT ---------- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1f8f4e;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 40px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform .2s var(--ease);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ---------- REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .tacho-wrap {
+        order: -1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats .wrap {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 26px;
+      }
+
+      .services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service {
+        border-bottom: 1px solid var(--line);
+      }
+
+      nav.primary {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: min(320px, 80vw);
+        background: var(--grafite);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px;
+        gap: 26px;
+        transform: translateX(100%);
+        transition: transform .35s var(--ease);
+        border-left: 1px solid var(--line);
+      }
+
+      nav.primary.open {
+        transform: translateX(0);
+      }
+
+      .burger {
+        display: flex;
+      }
+    }
+
+    @media (max-width:560px) {
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        border-right: none;
+      }
+
+      .hero {
+        padding: 140px 0 80px;
+      }
+
+      .hero-meta {
+        gap: 20px;
+      }
+
+      .testi-card {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header id="siteHeader">
+    <div class="wrap">
+      <a href="#top" class="logo">SAN<span class="dot">·</span>MARINO<small>&nbsp;&nbsp;oficina mecânica</small></a>
+      <nav class="primary" id="primaryNav">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="btn btn-primary">Agendar</a>
+      </nav>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Oficina mecânica · Osaco / São Paulo</div>
+          <h1>Seu carro<br>no ponto <span class="accent">certo.</span></h1>
+          <p class="lead">Diagnóstico preciso, mão de obra especializada e a transparência de quem trata seu carro como
+            se fosse de corrida. Há 18 anos ajustando motores em São Paulo.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">Agendar avaliação</a>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="btn btn-ghost">Falar no
+              WhatsApp</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <div class="num">18</div>
+              <div class="lbl">anos de oficina</div>
+            </div>
+            <div>
+              <div class="num">12.4k</div>
+              <div class="lbl">carros atendidos</div>
+            </div>
+            <div>
+              <div class="num">4.9</div>
+              <div class="lbl">avaliação média</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tacho-wrap reveal">
+          <svg viewBox="0 0 400 260" width="100%" role="img"
+            aria-label="Conta-giros mostrando o motor sempre no ponto ideal">
+            <defs>
+              <linearGradient id="dialGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b2c31" />
+                <stop offset="100%" stop-color="#17181A" />
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="210" r="150" fill="url(#dialGrad)" stroke="#3a3b40" stroke-width="1" />
+            <!-- redline arc -->
+            <path d="M 320 290 A 150 150 0 0 0 296 100" fill="none" stroke="#C8102E" stroke-width="10"
+              stroke-linecap="round" opacity="0.85" transform="translate(0,-30)" />
+            <!-- ticks -->
+            <g stroke="#8a8d91" stroke-width="2">
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(-120 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(-90 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(-60 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(-30 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(0 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(30 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" transform="rotate(60 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" stroke="#C8102E" transform="rotate(90 200 210)" />
+              <line x1="60" y1="210" x2="76" y2="210" stroke="#C8102E" transform="rotate(120 200 210)" />
+            </g>
+            <text x="200" y="150" text-anchor="middle" class="rpm-readout mono" fill="#EDEAE2" font-size="30">RPM
+              x1000</text>
+            <text x="200" y="230" text-anchor="middle" class="mono" fill="#6F7378" font-size="12"
+              letter-spacing="2">SEMPRE NO PONTO</text>
+            <!-- needle -->
+            <g id="needle">
+              <line x1="200" y1="210" x2="200" y2="90" stroke="#F5A623" stroke-width="4" stroke-linecap="round" />
+              <circle cx="200" cy="210" r="9" fill="#F5A623" />
+            </g>
+          </svg>
+          <div class="tacho-caption">Diagnóstico eletrônico completo em toda revisão</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checker"></div>
+
+    <!-- STATS -->
+    <section class="stats" style="padding:0;">
+      <div class="wrap">
+        <div class="stat">
+          <div class="figure" data-count="18">0</div>
+          <div class="cap">Anos de estrada</div>
+        </div>
+        <div class="stat">
+          <div class="figure" data-count="12400">0</div>
+          <div class="cap">Carros atendidos</div>
+        </div>
+        <div class="stat">
+          <div class="figure" data-count="42">0</div>
+          <div class="cap">Min. p/ diagnóstico</div>
+        </div>
+        <div class="stat">
+          <div class="figure" data-count="97">0</div>
+          <div class="cap">% clientes que voltam</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Passagem de marchas</div>
+          <h2>Do diagnóstico à entrega, marcha a marcha</h2>
+          <p>Cada etapa do seu carro na oficina segue uma sequência clara — como trocar de marcha no momento certo. Nada
+            de sustos no meio do caminho.</p>
+        </div>
+
+        <div class="gearline reveal">
+          <span>1ª</span><span>2ª</span><span>3ª</span><span>4ª</span><span>5ª</span>
+        </div>
+        <div class="services reveal">
+          <div class="service">
+            <div class="gear">1ª</div>
+            <h3>Diagnóstico</h3>
+            <p>Scanner computadorizado e leitura de falhas, com laudo explicado em linguagem simples em até 30 minutos.
+            </p>
+          </div>
+          <div class="service">
+            <div class="gear">2ª</div>
+            <h3>Motor &amp; câmbio</h3>
+            <p>Troca de óleo e filtros, correia dentada, embreagem e revisão completa do conjunto motriz.</p>
+          </div>
+          <div class="service">
+            <div class="gear">3ª</div>
+            <h3>Freios &amp; suspensão</h3>
+            <p>Pastilhas, discos, amortecedores, alinhamento e balanceamento — segurança que se sente no volante.</p>
+          </div>
+          <div class="service">
+            <div class="gear">4ª</div>
+            <h3>Elétrica &amp; ar</h3>
+            <p>Bateria, alternador, chicotes e recarga de gás do ar-condicionado, sem gambiarra.</p>
+          </div>
+          <div class="service">
+            <div class="gear">5ª</div>
+            <h3>Entrega final</h3>
+            <p>Teste de estrada, checklist de 40 itens e carro lavado — pronto pra sair da oficina como de fábrica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-visual reveal">
+          <svg viewBox="0 0 300 340" width="70%">
+            <circle cx="150" cy="140" r="86" fill="none" stroke="#C8102E" stroke-width="2" opacity="0.6" />
+            <circle cx="150" cy="140" r="60" fill="none" stroke="#F5A623" stroke-width="2" opacity="0.5" />
+            <path d="M60 260 L150 210 L240 260" fill="none" stroke="#6F7378" stroke-width="2" />
+            <text x="150" y="146" text-anchor="middle" fill="#EDEAE2" font-family="'Teko',sans-serif"
+              font-size="46">1978</text>
+            <text x="150" y="168" text-anchor="middle" fill="#8a8d91" font-family="'JetBrains Mono',monospace"
+              font-size="11" letter-spacing="2">ANO DO GP DE SAN MARINO</text>
+          </svg>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">A história por trás do nome</div>
+          <h2 style="font-size:clamp(32px,4vw,44px); margin:14px 0 20px;">Por que San Marino?</h2>
+          <p>O nome vem da paixão do fundador, Marino Conti, pelo autódromo de Imola, palco do histórico <strong>GP de
+              San Marino</strong> de Fórmula 1. Ele aprendeu a mexer em motor ouvindo corrida no rádio da oficina do
+            pai, em São Paulo.</p>
+          <p>Em 2007 abriu as portas da própria oficina com uma ideia simples: <strong>tratar cada carro de rua com o
+              mesmo rigor de uma equipe de pit stop</strong> — checklist, honestidade no orçamento e prazo cumprido.</p>
+          <p>Hoje a equipe San Marino é formada por sete mecânicos certificados, com especialização em motores nacionais
+            e importados.</p>
+          <div class="badge-row">
+            <div class="badge"><span class="swatch"></span>Orçamento sem surpresa</div>
+            <div class="badge"><span class="swatch"></span>Peças com garantia</div>
+            <div class="badge"><span class="swatch"></span>Equipe certificada</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="depoimentos">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-left:auto; margin-right:auto; text-align:center;">
+          <div class="eyebrow" style="justify-content:center;">Quem já passou pelo box</div>
+          <h2>Depoimentos</h2>
+        </div>
+
+        <div class="testi-shell reveal">
+          <div class="testi-track">
+            <div class="testi-slides" id="testiSlides">
+              <div class="testi-slide">
+                <div class="testi-card">
+                  <div class="quote-mark">"</div>
+                  <p class="quote">Levei meu carro fazendo barulho estranho e em 20 minutos já sabia exatamente o que
+                    era, com o valor fechado na hora.</p>
+                  <div class="testi-name">Renata Aquino</div>
+                  <div class="testi-car">Honda Civic 2019</div>
+                </div>
+              </div>
+              <div class="testi-slide">
+                <div class="testi-card">
+                  <div class="quote-mark">"</div>
+                  <p class="quote">Troquei de oficina depois de anos apanhando em outro lugar. Aqui o orçamento bate com
+                    o que é cobrado, sempre.</p>
+                  <div class="testi-name">Fábio Menezes</div>
+                  <div class="testi-car">VW Golf GTI</div>
+                </div>
+              </div>
+              <div class="testi-slide">
+                <div class="testi-card">
+                  <div class="quote-mark">"</div>
+                  <p class="quote">O checklist de entrega me impressionou. Parece bobagem, mas dá uma segurança enorme
+                    pegar o carro de volta.</p>
+                  <div class="testi-name">Juliana Prado</div>
+                  <div class="testi-car">Fiat Toro</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-controls" id="testiControls"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="checker"></div>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contato">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Box aberto</div>
+          <h2 style="font-size:clamp(32px,4vw,44px); margin:14px 0 26px;">Horário &amp; contato</h2>
+          <div class="pitboard">
+            <h3>Funcionamento</h3>
+            <div class="hours-row"><span class="day">Segunda a sexta</span><span class="time">08:00 — 18:00</span></div>
+            <div class="hours-row"><span class="day">Sábado</span><span class="time">fechado</span></div>
+            <div class="hours-row"><span class="day">Domingo</span><span class="time">fechado</span></div>
+          </div>
+          <div class="contact-info">
+            <div>📍 Rua Nossa Sra. Conceição Aparecida 33, SP</div>
+
+            <div>💬 <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">(11) 954493179</a></div>
+            <div>✉️ <a href="mailto:contato@oficinasanmarino.com.br">contato@oficinasanmarino.com.br</a></div>
+          </div>
+        </div>
+
+        <form id="agendaForm" class="reveal" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 90000-0000" required>
+          </div>
+          <div class="field">
+            <label for="servico">Serviço desejado</label>
+            <select id="servico" name="servico">
+              <option>Diagnóstico</option>
+              <option>Motor &amp; câmbio</option>
+              <option>Freios &amp; suspensão</option>
+              <option>Elétrica &amp; ar-condicionado</option>
+              <option>Revisão geral</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensagem">Conte o que está acontecendo</label>
+            <textarea id="mensagem" name="mensagem"
+              placeholder="Ex: barulho ao frear, luz da injeção acesa..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Solicitar agendamento</button>
+          <div class="form-note" id="formNote"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="whatsapp-float">💬 WhatsApp</a>
+
+  <footer>
+    <div class="wrap">
+      <div class="logo" style="font-size:22px;">SAN<span class="dot">·</span>MARINO</div>
+      <div class="foot-nav">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <small>© 2026 Oficina San Marino · Cotia, SP</small>
+    </div>
+  </footer>
+
+  <script>
+    // Header shrink on scroll
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile nav toggle
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.getElementById('primaryNav');
+    burger.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Tachometer needle sweep on load
+    window.addEventListener('load', () => {
+      const needle = document.getElementById('needle');
+      setTimeout(() => { needle.style.transform = 'rotate(78deg)'; }, 300);
+    });
+
+    // Odometer-style stat counters
+    const statEls = document.querySelectorAll('.stat .figure');
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const duration = 1400;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = target >= 1000 ? val.toLocaleString('pt-BR') : val;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    statEls.forEach(el => statObserver.observe(el));
+
+    // Testimonials carousel
+    const track = document.getElementById('testiSlides');
+    const slides = track.children.length;
+    const controls = document.getElementById('testiControls');
+    let current = 0;
+    for (let i = 0; i < slides; i++) {
+      const dot = document.createElement('button');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goTo(i));
+      controls.appendChild(dot);
+    }
+    function goTo(i) {
+      current = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      [...controls.children].forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    let autoplay = setInterval(() => goTo((current + 1) % slides), 6000);
+    document.querySelector('.testi-shell').addEventListener('mouseenter', () => clearInterval(autoplay));
+    document.querySelector('.testi-shell').addEventListener('mouseleave', () => {
+      autoplay = setInterval(() => goTo((current + 1) % slides), 6000);
+    });
+
+    // Contact form (front-end only demo)
+    const form = document.getElementById('agendaForm');
+    const note = document.getElementById('formNote');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      if (!nome || !telefone) {
+        note.textContent = 'Preencha nome e telefone para continuar.';
+        note.classList.remove('ok');
+        return;
+      }
+      note.textContent = `Valeu, ${nome.split(' ')[0]}! Recebemos seu pedido — vamos te chamar no WhatsApp em breve.`;
+      note.classList.add('ok');
+      form.reset();
+    });
+  </script>
+
+</body>
+
+</html>
